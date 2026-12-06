@@ -1,0 +1,59 @@
+EXPLICATION DE base_de_donnee.py
+
+RÔLE : enregistrer et rechercher les comptes dans coffre.db.
+
+import sqlite3 : charge SQLite, l'outil qui gère la base de données.
+from pathlib import Path : importe Path, qui construit des chemins de fichiers.
+DATA = Path(__file__).resolve().parent / "coffre.db" :
+- __file__ est le fichier Python actuel ;
+- resolve() trouve son chemin complet ;
+- parent prend son dossier ;
+- / ajoute le nom coffre.db ;
+- = range ce chemin dans DATA.
+
+def creation_tablesql_pour_lesmdp(): crée la fonction qui prépare la table.
+sqlite3.connect(DATA) : ouvre coffre.db ou le crée s'il n'existe pas.
+connexion.cursor() : crée un curseur, sorte de stylo qui exécute du SQL.
+control.execute("""...""") : envoie la commande placée entre les guillemets.
+CREATE TABLE : crée une table.
+IF NOT EXISTS : ne la recrée pas si elle existe déjà.
+mdp_utilisitateur : nom de la table.
+id INTEGER : colonne contenant un nombre.
+PRIMARY KEY : rend chaque identifiant unique.
+AUTOINCREMENT : donne automatiquement le prochain numéro.
+Service TEXT : colonne de texte pour le service.
+identifiant TEXT : colonne de texte pour l'utilisateur.
+mot_de_passe TEXT : colonne contenant le secret chiffré.
+note TEXT : colonne contenant une note.
+NOT NULL : interdit une valeur vide.
+connexion.commit() : valide et sauvegarde la commande.
+connexion.close() : ferme le fichier de base de données.
+
+def ajout_comptedb(Service, identifiant, mot_de_passe, note="") :
+crée une fonction recevant quatre informations. note="" rend la note facultative.
+creation_tablesql_pour_lesmdp() : vérifie que la table existe.
+sqlite3.connect(DATA) et cursor() : rouvrent la base et créent le curseur.
+INSERT INTO : ajoute une nouvelle ligne dans la table.
+(Service,identifiant,mot_de_passe,note) : colonnes à remplir.
+VALUES(?,?,?,?) : les ? réservent la place des valeurs.
+(Service,identifiant,mot_de_passe,note) : vraies valeurs envoyées aux ?.
+Les ? évitent d'insérer directement du texte dans la commande SQL.
+commit() sauvegarde et close() ferme la base.
+
+def voir_tous_comptes(): crée la fonction qui lit tous les comptes.
+SELECT id,Service,identifiant,mot_de_passe,note : choisit les colonnes à lire.
+FROM mdp_utilisitateur : indique la table où il faut lire.
+control.fetchall() : récupère toutes les lignes trouvées.
+comptes = ... : range ces lignes dans comptes.
+return comptes : renvoie la liste à la fonction qui l'a demandée.
+
+def rechercher_compte_db(recherche): reçoit le texte à rechercher.
+"%" + recherche + "%" : ajoute % avant et après le texte.
+En SQL, % accepte n'importe quel texte avant ou après la recherche.
+WHERE : ajoute une condition.
+Service LIKE ? : cherche le texte dans le service.
+OR : signifie « ou ».
+identifiant LIKE ? : cherche aussi dans l'identifiant.
+(recherche, recherche) : remplace les deux ? par le texte recherché.
+fetchall() récupère les résultats, close() ferme la base et return les renvoie.
+
