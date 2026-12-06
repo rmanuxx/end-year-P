@@ -175,6 +175,8 @@ La base est créée si elle n’existe pas. Les autres fichiers sont créés lor
 **Le dépôt contient déjà un fichier `appli/coffre.db`.** Il ne faut pas supposer que le clonage fournit un coffre vierge. Pour un essai neuf, mettre cette base de côté avant de lancer l’application ; ne pas supprimer les fichiers d’un coffre que l’on souhaite conserver.
 
 Ces fichiers locaux et les sauvegardes personnelles ne doivent pas être publiés avec le code. Pour conserver un coffre local existant, garder ensemble la base, l’empreinte et le sel de chiffrement.
+NOTE IMPORTANTE NE JAMAIS SUPPRIMER sel_chiffrement.bin OU sel.sel qui sera générer au premier lancement au risque de ne plus pouvoir déchiffrer les données ce sont des données uniques chacun d eux est générer aléatoirement 
+
 
 ## Lancer les tests
 
